@@ -1,13 +1,15 @@
 # Sai Teja Voonna — Portfolio
 
-A responsive portfolio with an app-launcher layout on mobile, project previews on desktop, and expandable technical case studies.
+A responsive portfolio with an app-launcher layout on mobile, project previews on desktop, and a unified project explorer.
 
 Live: https://saitejavoonna.github.io/my-portfolio/
 
 ## Features
 
 - Four live projects: Stash, PDF Scanner, Classic Games, Mascot for Agents.
-- Accessible native project dialogs with feature lists, verified stacks, contribution, implementation decisions, and limitations.
+- One Projects collection. Each native dialog has Overview, Try it, and Behind the build tabs.
+- Real apps load inside Try it; switching away or closing removes the iframe.
+- Verified stacks, contribution, implementation decisions, and limitations are grouped behind the build.
 - Tools / Play filters, persistent light and dark themes, reduced-motion support.
 - Mobile section navigation, GitHub and LinkedIn links. No resume.
 

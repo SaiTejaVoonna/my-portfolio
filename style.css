@@ -9,3 +9,5 @@
 @media(max-width:600px){.hero{padding:28px 0 40px}.projects-section{padding-bottom:35px}.project-tabs{padding:0 22px 18px;gap:5px}.project-tabs button{font-size:13px;padding:9px 12px;flex:1}.project-panel{padding:0 22px 25px}.overview-media{padding:15px;min-height:180px;margin-bottom:20px}.overview-media img{max-height:230px}.overview-grid{grid-template-columns:1fr;gap:22px}.overview-summary{font-size:15px}.stash-media p{font-size:19px}.overview-media.stash-media img{height:70px;width:70px}.build-section{padding:17px}.build-section p{font-size:14px}.integrated-frame{height:560px;border-radius:11px}.preview-toolbar{display:block}.preview-toolbar p{margin-bottom:7px}.dialog-heading>p{font-size:19px}}
 
 .app-heading .app-icon,.dialog-heading .app-icon{background:transparent;overflow:hidden}.real-app-icon{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}.games .real-app-icon{object-position:50% 55%}
+
+.site-header nav a[aria-current="location"]{color:var(--accent);font-weight:700}

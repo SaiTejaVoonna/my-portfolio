@@ -40,3 +40,40 @@ if('IntersectionObserver' in window){
  sections.forEach(section=>navObserver.observe(section));
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const reveals=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('entered');reveals.unobserve(entry.target);}}),{threshold:.12});document.querySelectorAll('.section-top,.project-card,.about-title,.about-body,.practice-list>div,.contact-section').forEach(el=>reveals.observe(el));}
 }
+const demos = {
+ scanner: {name:'PDF Scanner',url:'https://saitejavoonna.github.io/pdf-scanner/',poster:'https://raw.githubusercontent.com/SaiTejaVoonna/pdf-scanner/claude/amazing-babbage-qr2tmb/docs/screenshots/ui-desktop-home.png',title:'Paper to PDF. On your device.',description:'Explore the scanner and PDF tools in the actual app.'},
+ snake: {name:'Snake',url:'https://saitejavoonna.github.io/classic-games/snake/',poster:'https://raw.githubusercontent.com/SaiTejaVoonna/classic-games/main/docs/screenshots/playable-colour-1366x768.png',title:'Your next high score starts here.',description:'Play the real browser game. Click inside the preview to use the controls.'},
+ mascots: {name:'Mascot gallery',url:'https://saitejavoonna.github.io/mascot-for-agents/',poster:'https://saitejavoonna.github.io/mascot-for-agents/assets/collection/claude-v5/contact-sheet.jpg',title:'Find a feeling. Meet the characters.',description:'Browse expressions and try the actual gallery’s filters and previews.'}
+};
+let selectedDemo='scanner';
+const demoStage=document.getElementById('demo-stage');
+const demoStatus=document.getElementById('demo-status');
+const stopPreview=document.getElementById('stop-preview');
+function showDemoCover(focusLaunch=false){
+ const d=demos[selectedDemo];
+ document.getElementById('demo-name').textContent=d.name;
+ document.getElementById('demo-external').href=d.url;
+ demoStage.innerHTML=`<div class="demo-cover"><img src="${d.poster}" alt="${d.name} app preview" width="1366" height="768" loading="lazy"><div class="demo-invitation"><h3>${escapeHTML(d.title)}</h3><p>${escapeHTML(d.description)}</p><button id="load-preview" class="primary-button" type="button">Launch ${escapeHTML(d.name)}</button></div></div>`;
+ stopPreview.hidden=true;
+ demoStatus.textContent='The app loads when you launch the preview.';
+ if(focusLaunch)document.getElementById('load-preview').focus({preventScroll:true});
+}
+document.querySelectorAll('[data-demo]').forEach(button=>button.addEventListener('click',()=>{
+ selectedDemo=button.dataset.demo;
+ document.querySelectorAll('[data-demo]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
+ showDemoCover();
+}));
+demoStage.addEventListener('click',event=>{
+ if(!event.target.closest('#load-preview'))return;
+ const d=demos[selectedDemo];
+ const frame=document.createElement('iframe');
+ frame.title=`${d.name} — interactive live app`;
+ frame.src=d.url;
+ frame.referrerPolicy='strict-origin-when-cross-origin';
+ frame.setAttribute('allow','fullscreen');
+ frame.addEventListener('load',()=>{if(frame.isConnected){demoStatus.textContent=`${d.name} preview opened. You can also use “Open full app” above.`;frame.focus({preventScroll:true});}},{once:true});
+ demoStage.replaceChildren(frame);
+ stopPreview.hidden=false;
+ demoStatus.textContent=`Opening ${d.name}…`;
+});
+stopPreview.addEventListener('click',()=>showDemoCover(true));

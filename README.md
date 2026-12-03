@@ -1,20 +1,28 @@
 # Sai Teja Voonna — Portfolio
 
-A responsive, buildless portfolio featuring Stash, PDF Scanner, Classic Games and Mascot for Agents.
+A responsive portfolio with an app-launcher layout on mobile, project previews on desktop, and expandable technical case studies.
 
-## Run locally
+Live: https://saitejavoonna.github.io/my-portfolio/
 
-Run `python -m http.server 8080` from the repository directory, then open `http://localhost:8080`.
+## Features
 
-## Publishing
+- Four live projects: Stash, PDF Scanner, Classic Games, Mascot for Agents.
+- Accessible native project dialogs with feature lists, verified stacks, contribution, implementation decisions, and limitations.
+- Tools / Play filters, persistent light and dark themes, reduced-motion support.
+- Mobile section navigation, GitHub and LinkedIn links. No resume.
 
-GitHub Pages serves `main` from `/ (root)`. There are no dependencies or build steps.
+## Run and deploy
 
-## Editing
+Run `python -m http.server 8080` from this directory. GitHub Pages serves `main` from `/ (root)`; no dependency installation or build is required.
 
-- `index.html`: biography, project descriptions, preview images and live/source links.
-- `style.css`: responsive cobalt and white design, typography, focus states and reduced motion.
-- `script.js`: accessible project filters and section entrances. All projects remain visible without JavaScript.
-- `favicon.svg`: portfolio identity.
+## Edit
 
-Project previews use images from the respective public repositories. The Stash preview is a clearly labelled HTML illustration with sample notes. Mascot images are community artwork; see the original repository's asset usage terms. Fonts are Bebas Neue and EB Garamond, served by Google Fonts. Utility icons are inline SVG drawings.
+`index.html` holds the main page. `style.css` contains both themes and responsive layouts. Project descriptions and detail content live in the `projects` array in `script.js`.
+
+Update asset query versions in `index.html` when changing CSS or JavaScript to avoid stale cached assets.
+
+## Sources
+
+Stacks were verified against each project's README and relevant package/configuration files. Product screenshots and mascot images are served from the original public repositories. The Stash illustration uses sample content. Community mascot artwork is independent of OpenAI and Anthropic; consult the source project's asset usage terms.
+
+Typography: Manrope from Google Fonts. Utility icons are inline SVG.

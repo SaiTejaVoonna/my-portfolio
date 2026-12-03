@@ -12,6 +12,7 @@ function openProject(id, trigger) {
  const section = (title, text) => `<details><summary>${title}</summary><p>${escapeHTML(text)}</p></details>`;
  content.innerHTML = `<div class="dialog-heading ${p.color}"><div class="dialog-heading-top"><span class="app-icon">${icon(p.icon)}</span><div><h2 id="dialog-title">${escapeHTML(p.name)}</h2><span class="project-kind">${escapeHTML(p.status)}</span></div></div><p>${escapeHTML(p.tagline)}</p><div class="dialog-actions">${external(p.live, icon('globe')+'Open app', 'primary-button')}${external('https://github.com/SaiTejaVoonna/'+p.repo, icon('github')+'Source code','quiet-link')}</div><div class="dialog-stack" aria-label="Technology stack">${p.stack.map(s=>`<span>${escapeHTML(s)}</span>`).join('')}</div></div><div class="dialog-sections"><details open><summary>What it does</summary><ul>${p.features.map(f=>`<li>${escapeHTML(f)}</li>`).join('')}</ul></details>${section('Why I built it',p.problem)}${section('My contribution & AI collaboration',p.role)}${section('Stack & how it works',p.approach)}${section('Key decisions',p.decisions)}${section('Current status & limitations',p.limits)}<p class="dialog-footnote">Details are based on the project repository. ${external(p.docs,'Read the documentation')}.</p></div>`;
  dialog.showModal();
+ dialog.scrollTop = 0;
  document.body.classList.add('dialog-open');
  document.getElementById('close-dialog').focus();
 }
